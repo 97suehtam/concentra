@@ -1,4 +1,4 @@
-import { UserRound, Users } from 'lucide-react'
+import { Trophy, UserRound, Users } from 'lucide-react'
 import { ITENS_NAV } from '@/components/nav-pilula'
 import { AvatarPerfil, Marca } from '@/components/topo'
 import { useFavoritos } from '@/hooks/use-favoritos'
@@ -7,8 +7,9 @@ import { irPara, type Rota } from '@/hooks/use-rota'
 import { cn } from '@/lib/utils'
 
 // Navegação do desktop (a partir de 1024px): fixa à esquerda, com os nomes sempre visíveis.
-// Tem também Galera e Perfil, que no celular ficam no topo e na Home.
+// Tem também Campeãs, Galera e Perfil, que no celular ficam no topo e na Home.
 const EXTRAS = [
+  { rota: 'historia', rotulo: 'Campeãs', Icone: Trophy },
   { rota: 'galera', rotulo: 'Galera', Icone: Users },
   { rota: 'perfil', rotulo: 'Perfil', Icone: UserRound },
 ] as const

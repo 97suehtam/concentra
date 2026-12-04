@@ -4,3 +4,4 @@ node_modules/
 relatorio-fontes.json
 noticias-coletadas.json
 wikipedia-escolas.json
+scripts/historia/.cache/

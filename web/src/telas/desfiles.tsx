@@ -48,6 +48,7 @@ export function TelaDesfiles() {
         <div className="grid gap-3">
           <CardJogo />
           <CardGalera />
+          <CardCampeas />
         </div>
       </div>
 
@@ -138,6 +139,26 @@ export function TelaDesfiles() {
         )
       })()}
     </div>
+  )
+}
+
+// Atalho para a aba Campeãs (histórico). No celular a barra de baixo não tem lugar para uma 6ª aba
+function CardCampeas() {
+  return (
+    <button
+      type="button"
+      onClick={() => irPara('historia')}
+      className="group flex items-center gap-4 rounded-[2rem] bg-amarelo p-4 text-left text-tinta transition-transform duration-200 ease-mola active:scale-[0.98]"
+    >
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-tinta text-3xl transition-transform group-hover:-rotate-6" aria-hidden="true">
+        🏆
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-heading text-lg font-bold">Hall das campeãs</span>
+        <span className="block text-sm opacity-80">Todas as campeãs e classificações desde 1950</span>
+      </span>
+      <ChevronRight className="size-6 shrink-0" />
+    </button>
   )
 }
 

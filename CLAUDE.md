@@ -50,6 +50,7 @@ scripts/coletar-wikipedia.mjs página da Wikipedia PT + Wikidata de cada escola 
 scripts/dados/historia-escolas.mjs  curadoria: resumos autorais (fatos da Wikipedia, sem copiar o texto CC BY-SA)
 sql/005_sambas_dados.sql      30 faixas do álbum 2026 da Liga no Spotify + clipe 2027 da Mocidade Alegre (aprovados e gravados em 03/11/2026)
 sql/013_spotify_2027.sql      32 faixas do álbum 2027 da Liga no Spotify em escolas.ultimo_samba_* (gravado em 27/11/2026)
+scripts/historia/             aba Campeãs: baixar.mjs (wikitext da Wikipedia PT → .cache, fora do git), parse.mjs (tabelas), gerar.mjs (→ web/public/historia.json), fotos.json (fotos do Commons, escolhidas à mão)
 scripts/testar-fontes.mjs     descobre e testa feeds/APIs e grava o melhor endpoint em fontes
 scripts/coletar-noticias.mjs  lê os endpoints de fontes, grava em noticias e associa escolas
 scripts/comum.mjs             utilitários compartilhados (entidades HTML, normalização)
@@ -99,6 +100,7 @@ Deploy: na Vercel, projeto `concentra` (time `97suehtam-gmailcoms-projects`), em
     - **Pílula:** a primeira medida entra sem transição.
     - **Área de arrastar com botões dentro:** não capturar o ponteiro quando o toque começa num botão.
   - No navegador do app, "reduzir movimento" vem ligado, e abas em segundo plano congelam as animações. Para testar movimento, traga a aba para a frente.
+- **Aba Campeãs** (`#/historia`, `telas/historia.tsx`, 04/12/2026): campeã mais recente em destaque, números, ranking de títulos, linha do tempo (1950–hoje) e classificação completa de cada ano e grupo (Especial, Acessos, Bairros, Blocos), com chips de Desfile das Campeãs, subiu e caiu. Os dados são um JSON estático (`web/public/historia.json`, ~400 KB, baixado só quando a aba abre), sem banco. Para atualizar depois da apuração: apagar o arquivo do ano em `scripts/historia/.cache`, rodar `node scripts/historia/baixar.mjs` e `node scripts/historia/gerar.mjs` e conferir os totais que ele imprime (até 2026: Vai-Vai 15, Mocidade 13, Nenê 11). Fotos: só do Wikimedia Commons com licença livre e crédito; os logos da Wikipédia são "conteúdo restrito" e não podem entrar. Sem foto, a escola vira um emblema nas cores dela (tabela de títulos da lista). O Commons só serve miniaturas em tamanhos padrão (960px funciona, 640px dá erro). No celular a pílula não cabe 6 abas (precisaria de 382px, tem 343px): o acesso é pelo card "Hall das campeãs" na Home; no desktop, pela barra lateral.
 - **Jogo "Assume a Bateria"** (card na Home, `components/jogo-bateria.tsx`): jogo de ritmo de ~1 min, a 110 bpm, com surdo, caixa e tamborim.
   - A partitura é gerada em `lib/bateria-ritmo.ts`; os sons são sintetizados no Web Audio (`lib/bateria-som.ts`), então não há arquivo de áudio e funciona sem internet.
   - Duas paradinhas: tocar nelas zera o combo. Tocar fora do tempo "atravessa" e também zera.
