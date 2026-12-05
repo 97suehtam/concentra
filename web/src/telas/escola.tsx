@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight, ExternalLink, Heart, Music, Play, ScrollText, Ticket } from 'lucide-react'
+import { ArrowLeft, ChevronRight, ExternalLink, Heart, Music, Play, ScrollText, Ticket, Trophy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { AvatarPessoa } from '@/components/avatar-pessoa'
 import { Carregando, Erro, Vazio } from '@/components/estados'
@@ -15,6 +15,7 @@ import { soltarConfete } from '@/lib/confete'
 import { buscarGalera, linksDasFotos, useMeuPerfilComunidade, type Pessoa } from '@/lib/comunidade'
 import { favoritarComFesta } from '@/lib/favoritar'
 import { ESCOLA_FIEL, alternarModoFiel } from '@/lib/modo-fiel'
+import { consultarTitulos, prepararHall, type Titulos } from '@/lib/historia'
 import { aoCarregar, spotifyEmbed, youtubeEmbed } from '@/lib/midia'
 import { consultarEscola, consultarNoites, formatarData, type EscolaDetalhe, type Noite } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
@@ -77,6 +78,7 @@ function Conteudo({ escola: e }: { escola: EscolaDetalhe }) {
             )}
           </div>
           <div className="order-2 empty:hidden"><QuemTambemVai escola={e} /></div>
+          <div className="order-4 empty:hidden"><TitulosDaEscola slug={e.slug} cor={cor} /></div>
           <div className="order-4"><Sobre escola={e} /></div>
         </div>
         <div className="contents lg:flex lg:flex-col lg:gap-6">
@@ -366,6 +368,56 @@ function VideoYoutube({ src, titulo }: { src: string; titulo: string }) {
         <Play className="ml-1 size-7 fill-current" />
       </span>
     </button>
+  )
+}
+
+// Títulos: do Grupo Especial (o que conta como "campeã do carnaval") e dos grupos de acesso.
+// Tocar num ano abre o Hall das campeãs na classificação daquele ano e grupo.
+function TitulosDaEscola({ slug, cor }: { slug: string; cor: string }) {
+  const estado = useConsulta<Record<string, Titulos>>(consultarTitulos)
+  if (estado.status !== 'ok') return null
+  const t = estado.dados[slug]
+  if (!t || (!t.especial.length && !t.acesso.length)) return null
+  const n = t.especial.length
+  const abrir = (ano: number, grupo: string | null) => { prepararHall(ano, grupo); irPara('historia') }
+  const ano = 'rounded-full bg-muted px-3 py-1.5 text-sm font-semibold tabular-nums transition-[background-color,scale] duration-200 ease-mola hover:bg-secondary active:scale-95'
+
+  return (
+    <section aria-labelledby="titulo-titulos" className="flex flex-col gap-4 rounded-[2rem] bg-card p-5 ring-1 ring-border">
+      <div className="flex items-center gap-4">
+        <span className={cn('grid size-16 shrink-0 place-items-center rounded-2xl font-heading text-4xl font-bold text-tinta', n ? 'bg-amarelo' : cor)}>
+          {n || t.acesso.length}
+        </span>
+        <span className="flex flex-col gap-0.5">
+          <h2 id="titulo-titulos" className="flex items-center gap-1.5 text-xl font-bold"><Trophy className="size-5" /> Títulos</h2>
+          <span className="text-sm text-muted-foreground">
+            {n ? `${n === 1 ? 'Campeã' : `${n} vezes campeã`} do carnaval de São Paulo` : `${t.acesso.length === 1 ? 'Título' : 'Títulos'} nos grupos de acesso`}
+          </span>
+        </span>
+      </div>
+      {n > 0 && (
+        <ul aria-label="Anos campeã do Grupo Especial" className="flex flex-wrap gap-2">
+          {t.especial.map((a) => (
+            <li key={a}><button type="button" onClick={() => abrir(a, null)} className={cn(ano, 'bg-amarelo/15 text-amarelo hover:bg-amarelo/25')}>{a}</button></li>
+          ))}
+        </ul>
+      )}
+      {n > 0 && t.acesso.length > 0 && <h3 className="text-sm font-semibold text-muted-foreground">Também campeã nos grupos de acesso</h3>}
+      {t.acesso.length > 0 && (
+        <ul aria-label="Títulos nos grupos de acesso" className="flex flex-wrap gap-2">
+          {t.acesso.map((a) => (
+            <li key={a.ano + a.grupo}>
+              <button type="button" onClick={() => abrir(a.ano, a.grupo)} className={ano}>
+                {a.ano} <span className="font-normal text-muted-foreground">· {a.grupo}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" onClick={() => irPara('historia')} className="flex items-center gap-1 self-start text-sm font-medium text-muted-foreground hover:text-foreground">
+        Ver o Hall das campeãs <ChevronRight className="size-4" />
+      </button>
+    </section>
   )
 }
 

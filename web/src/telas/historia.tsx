@@ -332,7 +332,7 @@ function LinhaDoTempo({ h, info, aoEscolher }: { h: Historia; info: InfoDe; aoEs
 const ROTULO_TIPO = { escolas: '', blocos: 'Blocos · ', cordoes: 'Cordões · ' }
 
 function Explorador({ h, ano, setAno, info }: { h: Historia; ano: number; setAno: (a: number) => void; info: InfoDe }) {
-  const [grupoNome, setGrupoNome] = useState<string | null>(null)
+  const [grupoNome, setGrupoNome] = lembrar<string | null>('historia:grupo', null)
   const i = h.anos.findIndex((a) => a.ano === ano)
   const dados = h.anos[i]
   const grupo = dados.grupos.find((g) => g.nome === grupoNome) ?? dados.grupos[0]

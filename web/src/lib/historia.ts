@@ -49,3 +49,26 @@ export function iniciais(nome: string) {
   const palavras = nome.replace(/[()]/g, '').split(/[\s-]+/).filter((p) => p && !/^(de|do|da|dos|das|e)$/i.test(p))
   return (palavras.length === 1 ? palavras[0].slice(0, 2) : palavras.slice(0, 2).map((p) => p[0]).join('')).toUpperCase()
 }
+
+// Títulos por escola (public/titulos.json, ~6 KB, também gerado por scripts/historia/gerar.mjs)
+// especial: anos campeã do Grupo Especial (inclui 1950–1967 não oficiais e empates); acesso: campeã de outro grupo
+export type Titulos = { especial: number[]; acesso: { ano: number; grupo: string }[] }
+
+export async function consultarTitulos() {
+  try {
+    const r = await fetch('/titulos.json')
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    return { data: (await r.json()) as Record<string, Titulos>, error: null }
+  } catch (e) {
+    return { data: null, error: { message: e instanceof Error ? e.message : String(e) } }
+  }
+}
+
+// Deixa o Hall das campeãs pronto na classificação daquele ano (e grupo) antes de abrir a aba
+export function prepararHall(ano: number, grupo: string | null) {
+  try {
+    sessionStorage.setItem('historia:aba', JSON.stringify('classificacao'))
+    sessionStorage.setItem('historia:ano', JSON.stringify(ano))
+    sessionStorage.setItem('historia:grupo', JSON.stringify(grupo))
+  } catch { /* modo privado: abre na aba que estiver */ }
+}

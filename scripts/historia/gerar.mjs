@@ -144,6 +144,18 @@ const saida = {
   anos: anos.reverse(), // mais recente primeiro
 }
 writeFileSync(SAIDA, JSON.stringify(saida))
+
+// ---------- titulos.json: arquivo leve para a página de cada escola (por slug) ----------
+// especial: anos campeã da elite (inclui 1950–1967 não oficiais e empates); acesso: campeã de outro grupo de escolas
+const titulos = {}
+const de = (slug) => (titulos[slug] ??= { especial: [], acesso: [] })
+for (const c of campeas) if (c.slug) de(c.slug).especial.push(c.ano)
+for (const a of [...anos].sort((x, y) => x.ano - y.ano))
+  for (const g of a.grupos.filter((g) => g.tipo === 'escolas' && g.nivel > 1))
+    for (const l of g.linhas.filter((l) => l[0] === 1 && l[2])) de(l[2]).acesso.push({ ano: a.ano, grupo: g.nome })
+writeFileSync(join(AQUI, '../../web/public/titulos.json'), JSON.stringify(titulos))
+const semSlug = ranking.filter((r) => !r.slug).map((r) => r.escola)
+console.log(`titulos.json: ${Object.keys(titulos).length} escolas${semSlug.length ? ` · campeãs fora do app: ${semSlug.join(', ')}` : ''}`)
 const tam = Buffer.byteLength(JSON.stringify(saida))
 console.log(`historia.json: ${anos.length} anos, ${campeas.length} campeãs, ${ranking.length} escolas campeãs, ${Object.keys(escolas).length} com foto/cor, ${(tam / 1024).toFixed(0)} KB`)
 console.log(ranking.slice(0, 8).map((r) => `${r.escola} ${r.titulos}`).join(' · '))
