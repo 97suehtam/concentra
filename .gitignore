@@ -8,3 +8,6 @@ scripts/historia/.cache/
 
 # Saída diária do robô do WhatsApp (rascunhos e links já vistos)
 posts/diario/
+posts/instagram/**/*.png
+posts/instagram/**/html/
+posts/instagram/lista-artes.json
