@@ -34,7 +34,7 @@ Rascunho de 05/12/2026 para a sessão de amanhã (06/12). Canal: https://whatsap
   - agenda às 18h nas quintas 17/12, 07/01, 14/01 e 21/01;
   - aviso às 15h em cada dia de ensaio: 19/12, 08 a 10/01, 15 a 17/01 e 22 a 24/01;
   - cada "Escola do dia" traz também a data e a hora do ensaio da escola.
-- **Termômetro pós-ensaio e alerta de clima:** ainda não estão no robô. A ideia é ensinar a tarefa agendada a fazer isso no dia seguinte a cada ensaio e no próprio dia, a partir das notícias e da previsão do tempo, mas mudar a tarefa precisa do ok do Matheus.
+- **Termômetro pós-ensaio e alerta de clima (no robô desde 05/12/2026, com ok do Matheus):** a tarefa agendada, nos dias de ensaio, busca a previsão do tempo para a noite em São Paulo (Climatempo, INMET ou CGE) e escreve uma linha de clima pronta para o post das 15h. No dia seguinte a cada ensaio (e em 06 e 07/12, depois dos minidesfiles), procura matérias sobre a noite anterior e rascunha o "Termômetro" com canto, bateria e evolução só onde alguma fonte comentou, com os links. Se não houver cobertura, avisa e não inventa. Continua só rascunhando: quem posta é o Matheus.
 
 ## A ideia em uma frase
 
