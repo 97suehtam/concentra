@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ExternalLink, Trophy } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, ExternalLink, ListOrdered, Medal, Trophy } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { Carregando, Erro } from '@/components/estados'
 import { Sobretitulo, Titulo } from '@/components/titulo'
@@ -28,32 +28,95 @@ export function TelaHistoria() {
 
 type InfoDe = (nome: string) => Historia['escolas'][string] | undefined
 
+// Quatro abas, uma seção por vez. A aba e o ano ficam na sessão: ao abrir uma escola e voltar, a pessoa
+// cai onde estava.
+const ABAS = [
+  { id: 'campea', rotulo: 'Campeã', Icone: Trophy },
+  { id: 'ranking', rotulo: 'Maiores campeãs', Icone: Medal },
+  { id: 'anos', rotulo: 'Ano a ano', Icone: CalendarDays },
+  { id: 'classificacao', rotulo: 'Classificação', Icone: ListOrdered },
+] as const
+type Aba = (typeof ABAS)[number]['id']
+
+function lembrar<T>(chave: string, inicial: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(() => {
+    try {
+      const s = sessionStorage.getItem(chave)
+      return s ? (JSON.parse(s) as T) : inicial
+    } catch {
+      return inicial
+    }
+  })
+  return [v, (novo: T) => { setV(novo); try { sessionStorage.setItem(chave, JSON.stringify(novo)) } catch { /* modo privado */ } }]
+}
+
 function Conteudo({ h }: { h: Historia }) {
   const info: InfoDe = (nome) => h.escolas[nome]
-  const [ano, setAno] = useState(h.anos[0].ano)
-  const explorador = useRef<HTMLElement>(null)
+  const [aba, setAbaBruta] = lembrar<Aba>('historia:aba', 'campea')
+  const [anoSalvo, setAno] = lembrar('historia:ano', h.anos[0].ano)
+  const ano = h.anos.some((a) => a.ano === anoSalvo) ? anoSalvo : h.anos[0].ano
+  const barra = useRef<HTMLDivElement>(null)
+
+  function setAba(nova: Aba) {
+    setAbaBruta(nova)
+    // Se a barra já está grudada no topo, volta para o começo da seção nova
+    const el = barra.current
+    if (el && el.getBoundingClientRect().top <= 1) {
+      const y = window.scrollY + (el.parentElement?.getBoundingClientRect().top ?? 0)
+      window.scrollTo({ top: y, behavior: 'instant' })
+    }
+  }
 
   function abrirAno(a: number) {
     if (!h.anos.some((x) => x.ano === a)) return
     setAno(a)
-    explorador.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    setAba('classificacao')
   }
 
   const ultima = h.campeas.filter((c) => c.ano === h.campeas.at(-1)!.ano)
 
   return (
-    <>
-      <section className="grid gap-4 lg:grid-cols-2">
-        {ultima.map((c) => <Destaque key={c.escola} c={c} h={h} info={info} />)}
-        <Numeros h={h} />
-      </section>
-      <Ranking h={h} info={info} />
-      <LinhaDoTempo h={h} info={info} aoEscolher={abrirAno} />
-      <section ref={explorador} className="flex scroll-mt-6 flex-col gap-4">
-        <Explorador h={h} ano={ano} setAno={setAno} info={info} />
-      </section>
+    <div className="flex flex-col gap-6">
+      <div ref={barra} className="sticky top-0 z-20 -mx-4 bg-background/90 px-4 py-2 backdrop-blur md:-mx-6 md:px-6 lg:mx-0 lg:px-0">
+        <div role="tablist" aria-label="Seções do hall das campeãs" className="grid grid-cols-4 gap-1 rounded-3xl bg-card p-1 ring-1 ring-border">
+          {ABAS.map(({ id, rotulo, Icone }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`aba-${id}`}
+              aria-selected={aba === id}
+              aria-controls={`painel-${id}`}
+              onClick={() => setAba(id)}
+              className={cn(
+                'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[1.25rem] px-1 py-2 text-center text-[0.72rem] leading-tight font-semibold text-balance transition-[background-color,color,scale] duration-200 ease-mola active:scale-95 sm:flex-row sm:gap-2 sm:text-sm',
+                aba === id ? 'bg-amarelo text-tinta' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+              )}
+            >
+              <Icone className="size-4 shrink-0" />
+              {rotulo}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`} key={aba} className="animate-in fade-in flex flex-col gap-6 duration-300">
+        {aba === 'campea' && (
+          <section className="grid gap-4 lg:grid-cols-2">
+            {ultima.map((c) => <Destaque key={c.escola} c={c} h={h} info={info} />)}
+            <Numeros h={h} />
+          </section>
+        )}
+        {aba === 'ranking' && <Ranking h={h} info={info} />}
+        {aba === 'anos' && <LinhaDoTempo h={h} info={info} aoEscolher={abrirAno} />}
+        {aba === 'classificacao' && (
+          <section className="flex flex-col gap-4">
+            <Explorador h={h} ano={ano} setAno={setAno} info={info} />
+          </section>
+        )}
+      </div>
       <Creditos h={h} />
-    </>
+    </div>
   )
 }
 
@@ -222,7 +285,7 @@ function LinhaDoTempo({ h, info, aoEscolher }: { h: Historia; info: InfoDe; aoEs
   }, [h])
   return (
     <section className="flex flex-col gap-4">
-      <Cabecalho titulo="Ano a ano" sub="A campeã de cada carnaval. Toque num ano para ver a classificação completa" />
+      <Cabecalho titulo="Ano a ano" sub="A campeã de cada carnaval. Toque num ano para abrir a classificação completa" />
       <div className="flex flex-col gap-4">
         {decadas.map(([dec, anos]) => (
           <div key={dec} className="flex flex-col gap-2">
