@@ -135,6 +135,8 @@ Antes de abrir ao público:
 - passar a política por revisão jurídica;
 - lembrar que o Resend grátis manda até 100 e-mails por dia.
 
+**Canal do WhatsApp (05/12/2026):** https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k. Card na Home via `WHATSAPP_CANAL`. Roteiro e regras em `docs/roteiro-whatsapp.md` e `docs/whatsapp-canal.md`; posts fixos em `posts/roteiro/`; robô diário `scripts/whatsapp/robo.mjs` (tarefa agendada às 8h, só rascunha, nunca posta).
+
 **Novidades por e-mail (opt-in, `sql/014_novidades.sql`, 05/12/2026):**
 - Liga no Perfil (switch "Novidades por e-mail", só com login). Começa desligado; o banco guarda `novidades_em`.
 - Só manda novidade para quem tem `aceita_novidades = true`. No máximo 1 por semana, e cada envio precisa de aprovação do Matheus (incluindo a lista).

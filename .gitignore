@@ -5,3 +5,6 @@ relatorio-fontes.json
 noticias-coletadas.json
 wikipedia-escolas.json
 scripts/historia/.cache/
+
+# Saída diária do robô do WhatsApp (rascunhos e links já vistos)
+posts/diario/
