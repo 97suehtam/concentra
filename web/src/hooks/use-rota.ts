@@ -7,7 +7,7 @@ import { flushSync } from 'react-dom'
 // A troca de tela passa por transicao(): com a View Transitions API (Chrome, Safari 18+) a tela
 // desliza conforme a direção (abrir escola = frente, voltar = volta, abas = lado). Sem a API,
 // ou com "reduzir movimento", a troca é direta. A rolagem de cada tela é lembrada para a volta.
-export const ROTAS = ['desfiles', 'grade', 'noticias', 'ingressos', 'chegar', 'perfil', 'escola', 'galera', 'privacidade', 'historia'] as const
+export const ROTAS = ['desfiles', 'grade', 'noticias', 'ingressos', 'chegar', 'perfil', 'escola', 'galera', 'privacidade', 'historia', 'descadastrar'] as const
 export type Rota = (typeof ROTAS)[number]
 export type Transicao = 'frente' | 'volta' | 'lado' | 'noite-frente' | 'noite-volta'
 

@@ -12,6 +12,7 @@ import { TelaDesfiles } from '@/telas/desfiles'
 import { TelaEscola } from '@/telas/escola'
 import { TelaGalera } from '@/telas/galera'
 import { TelaHistoria } from '@/telas/historia'
+import { TelaDescadastrar } from '@/telas/descadastrar'
 import { TelaPrivacidade } from '@/telas/privacidade'
 import { TelaIngressos } from '@/telas/ingressos'
 import { TelaMinhaGrade } from '@/telas/minha-grade'
@@ -29,6 +30,7 @@ const TELAS = {
   galera: TelaGalera,
   privacidade: TelaPrivacidade,
   historia: TelaHistoria,
+  descadastrar: TelaDescadastrar,
 }
 
 // Mobile first. Celular: uma coluna com a barra em pílula embaixo. Tablet (md): coluna mais larga.

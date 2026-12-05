@@ -135,6 +135,13 @@ Antes de abrir ao público:
 - passar a política por revisão jurídica;
 - lembrar que o Resend grátis manda até 100 e-mails por dia.
 
+**Novidades por e-mail (opt-in, `sql/014_novidades.sql`, 05/12/2026):**
+- Liga no Perfil (switch "Novidades por e-mail", só com login). Começa desligado; o banco guarda `novidades_em`.
+- Só manda novidade para quem tem `aceita_novidades = true`. No máximo 1 por semana, e cada envio precisa de aprovação do Matheus (incluindo a lista).
+- Descadastro sem login: `#/descadastrar/<novidades_token>` chama a função `descadastrar_novidades`. O `scripts/enviar-email.mjs` troca `{{descadastro}}` pelo link pessoal e põe o cabeçalho `List-Unsubscribe` (aí a lista é "email token" por linha).
+- Boas-vindas (`emails/boas-vindas.html`): lista de quem falta com `select u.email, p.novidades_token from perfis p join auth.users u on u.id = p.id where p.aceita_novidades and p.boas_vindas_em is null;`. Depois do envio: `update perfis set boas_vindas_em = now() where id in (...)`.
+- Links dos e-mails levam `?utm_source=email&utm_campaign=...` antes do `#`; o `lib/metricas.ts` repassa só os `utm_*` para a Vercel.
+
 ## Estado atual / próximos passos
 
 1. [x] Rodar `sql/001_schema.sql` e `sql/002_fontes_endpoint.sql` no Supabase. Projeto `carnaval-sp-2027` (ref `kbpsotsjbuyaiuumjuwk`, sa-east-1, URL https://kbpsotsjbuyaiuumjuwk.supabase.co), aplicados como migrations em 03/11/2026.

@@ -1,5 +1,5 @@
 import { ChevronDown, Cloud, Download, LogOut, Mail, RotateCcw, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { PerfilComunidade } from '@/components/perfil-comunidade'
 import { SeletorEscola } from '@/components/seletor-escola'
@@ -7,6 +7,7 @@ import { Sobretitulo, Titulo } from '@/components/titulo'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
 import { useConsulta } from '@/hooks/use-consulta'
 import { useSegurar } from '@/hooks/use-segurar'
 import { CONQUISTAS, TIPOS_FOLIA, desbloquear, usePerfil, type Conquista, type TipoFolia } from '@/hooks/use-perfil'
@@ -14,7 +15,7 @@ import { irPara } from '@/hooks/use-rota'
 import { baixarMeusDados, excluirConta } from '@/lib/comunidade'
 import { soltarConfete } from '@/lib/confete'
 import { ESCOLA_FIEL, alternarModoFiel, useModoFiel } from '@/lib/modo-fiel'
-import { entrar, sair, useSessao } from '@/lib/sessao'
+import { definirNovidades, entrar, lerNovidades, sair, useSessao } from '@/lib/sessao'
 import { consultarNoites, rotuloNoite, type Noite } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 
@@ -193,6 +194,44 @@ function Conquistas({ obtidas }: { obtidas: string[] }) {
   )
 }
 
+// Opt-in de novidades (LGPD): começa desligado; ligar é consentimento, e o banco guarda quando foi
+function Novidades({ userId }: { userId: string }) {
+  const [aceita, setAceita] = useState<boolean | null>(null)
+  useEffect(() => {
+    let vivo = true
+    void lerNovidades(userId).then((v) => vivo && setAceita(v))
+    return () => { vivo = false }
+  }, [userId])
+
+  async function trocar(v: boolean) {
+    setAceita(v)
+    const erro = await definirNovidades(userId, v)
+    if (erro) {
+      setAceita(!v)
+      toast.error('Não deu para salvar agora. Tente de novo.')
+    } else if (v) {
+      toast('Combinado! 💌', { description: 'No máximo um e-mail por semana. Dá para sair em qualquer e-mail.' })
+    }
+  }
+
+  return (
+    <div className="flex items-start justify-between gap-4 rounded-2xl bg-muted/50 p-4">
+      <div className="flex flex-col gap-1">
+        <p id="rotulo-novidades" className="text-sm font-bold">Novidades por e-mail</p>
+        <p className="text-xs text-muted-foreground">
+          Sambas, ensaios, notícias da sua escola e avisos da semana do desfile. No máximo um por semana; dá para sair a qualquer momento.
+        </p>
+      </div>
+      <Switch
+        checked={Boolean(aceita)}
+        disabled={aceita === null}
+        onCheckedChange={(v) => void trocar(v)}
+        aria-labelledby="rotulo-novidades"
+      />
+    </div>
+  )
+}
+
 function Conta() {
   const sessao = useSessao()
   const [email, setEmail] = useState('')
@@ -225,6 +264,7 @@ function Conta() {
           </div>
         </div>
         <p className="text-sm text-muted-foreground">Seu perfil e sua grade vão junto para qualquer aparelho em que você entrar.</p>
+        <Novidades userId={sessao.user.id} />
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" className="rounded-full" onClick={() => void sair()}>
             <LogOut data-icon="inline-start" /> Sair

@@ -138,3 +138,22 @@ perfilLocal.assinar(() => {
   espera = setTimeout(() => void enviarPerfil(), 800)
 })
 favoritos.assinar(() => void enviarFavoritos())
+
+// Novidades por e-mail (opt-in, LGPD): só com login, porque o e-mail vem da conta.
+// O perfil na nuvem pode ainda não existir no primeiro segundo depois de entrar: aí lê como desligado.
+export async function lerNovidades(userId: string) {
+  const { data } = await supabase.from('perfis').select('aceita_novidades').eq('id', userId).maybeSingle()
+  return Boolean(data?.aceita_novidades)
+}
+
+export async function definirNovidades(userId: string, aceita: boolean) {
+  const { error } = await supabase.from('perfis').upsert({ id: userId, aceita_novidades: aceita })
+  return error?.message ?? null
+}
+
+// Link de descadastro do e-mail (#/descadastrar/<token>): funciona sem login
+export async function descadastrarNovidades(token: string) {
+  const { data, error } = await supabase.rpc('descadastrar_novidades', { token })
+  if (error) return 'erro' as const
+  return data ? ('ok' as const) : ('nao-achou' as const)
+}

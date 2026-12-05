@@ -40,6 +40,7 @@ export function TelaPrivacidade() {
           <ul>
             <li><b>Sem conta, só no aparelho:</b> nome ou apelido, tipo de folião, escola do coração, grade, conquistas, ingressos guardados e recorde do jogo. Nada disso sai do seu celular.</li>
             <li><b>Com conta:</b> seu e-mail (para o link de entrada) e uma cópia de nome, tipo de folião, escola do coração, conquistas e grade. Base legal: execução do serviço que você pediu.</li>
+            <li><b>Novidades por e-mail (opcional):</b> só se você ligar no Perfil. Guardamos quando você ligou e mandamos no máximo um e-mail por semana sobre o carnaval. Todo e-mail tem um link para sair, e dá para desligar no Perfil a qualquer momento. Base legal: seu consentimento.</li>
             <li><b>Na comunidade, se você participar:</b> declaração de 18+, @, bio, foto, noites que vai, setor e se procura galera. Base legal: seu consentimento, que você retira quando quiser.</li>
             <li><b>Denúncias e bloqueios:</b> quem denunciou quem, o motivo e o que foi escrito. Servem para manter a comunidade segura.</li>
             <li><b>Métricas de uso (de todo mundo):</b> contamos visitas e telas abertas pelo Vercel Web Analytics, com país, tipo de aparelho, navegador e o site de onde a pessoa veio. É anônimo e agregado: sem cookies, sem e-mail e sem identificar quem é você. Base legal: interesse legítimo em entender o que melhorar no app.</li>
@@ -61,7 +62,7 @@ export function TelaPrivacidade() {
         <section className="flex flex-col gap-2">
           <h2>Onde ficam</h2>
           <p>
-            No Supabase (banco de dados e fotos, servidores em São Paulo), na Vercel (hospedagem do site e métricas de uso) e no Resend (envio do e-mail de entrada).
+            No Supabase (banco de dados e fotos, servidores em São Paulo), na Vercel (hospedagem do site e métricas de uso) e no Resend (envio do e-mail de entrada e, se você pedir, das novidades).
             Esses serviços processam os dados só para o app funcionar.
           </p>
         </section>

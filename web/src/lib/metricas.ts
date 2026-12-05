@@ -8,11 +8,13 @@ import { inject, pageview, type BeforeSendEvent } from '@vercel/analytics'
 const ligado = import.meta.env.PROD
 let ultima = ''
 
-// Nunca manda o hash nem a query: o link mágico do login volta com #access_token=... na URL
+// Nunca manda o hash: o link mágico do login volta com #access_token=... na URL.
+// Da query só passam os utm_* (de onde a visita veio, ex.: e-mail de boas-vindas), que não têm dado pessoal.
 function limpar(evento: BeforeSendEvent): BeforeSendEvent {
   const url = new URL(evento.url)
   url.hash = ''
-  url.search = ''
+  const utm = [...url.searchParams].filter(([k]) => /^utm_(source|medium|campaign)$/.test(k))
+  url.search = new URLSearchParams(utm).toString()
   return { ...evento, url: url.toString() }
 }
 

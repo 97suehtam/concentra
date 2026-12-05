@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 import { irPara, type Rota } from '@/hooks/use-rota'
 import { useFavoritos } from '@/hooks/use-favoritos'
 
-export const ITENS_NAV: { rota: Exclude<Rota, 'escola' | 'galera' | 'privacidade'>; rotulo: string; Icone: LucideIcon }[] = [
+export const ITENS_NAV: { rota: Exclude<Rota, 'escola' | 'galera' | 'privacidade' | 'descadastrar'>; rotulo: string; Icone: LucideIcon }[] = [
   { rota: 'desfiles', rotulo: 'Desfiles', Icone: Sparkles },
   { rota: 'grade', rotulo: 'Minha grade', Icone: Heart },
   { rota: 'noticias', rotulo: 'Notícias', Icone: Newspaper },

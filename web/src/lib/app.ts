@@ -19,7 +19,7 @@ export const VENDA_OFICIAL = {
 export const PRIVACIDADE = {
   controlador: 'Matheus Soares',
   contato: '97suehtam@gmail.com' as string | null, // definido pelo Matheus em 03/11/2026
-  atualizada_em: '04/11/2026',
+  atualizada_em: '05/12/2026',
 }
 
 // Cores vivas para dar identidade aos cards enquanto `escolas.cores` está vazio
