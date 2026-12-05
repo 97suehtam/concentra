@@ -10,7 +10,7 @@ import { useConsulta } from '@/hooks/use-consulta'
 import { useFavoritos } from '@/hooks/use-favoritos'
 import { desbloquear, usePerfil } from '@/hooks/use-perfil'
 import { irPara, transicao } from '@/hooks/use-rota'
-import { PRIMEIRO_DESFILE, WHATSAPP_CANAL, diasAte } from '@/lib/app'
+import { INSTAGRAM, PRIMEIRO_DESFILE, WHATSAPP_CANAL, diasAte } from '@/lib/app'
 import { formatarNota } from '@/lib/bateria-ritmo'
 import { contarPedidos, useMeuPerfilComunidade } from '@/lib/comunidade'
 import { favoritarComFesta } from '@/lib/favoritar'
@@ -50,6 +50,7 @@ export function TelaDesfiles() {
           <CardGalera />
           <CardCampeas />
           <CardWhatsapp />
+          <CardInstagram />
         </div>
       </div>
 
@@ -182,6 +183,28 @@ function CardWhatsapp() {
         <span className="block text-sm opacity-80">Sambas, ensaios e avisos do desfile no canal do Concentra</span>
       </span>
       <ExternalLink className="size-5 shrink-0" />
+    </a>
+  )
+}
+
+// Só aparece quando INSTAGRAM estiver definido em lib/app.ts.
+function CardInstagram() {
+  if (!INSTAGRAM) return null
+  return (
+    <a
+      href={INSTAGRAM}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-center gap-4 rounded-[2rem] border border-white/10 bg-card p-4 text-left transition-transform duration-200 ease-mola active:scale-[0.98]"
+    >
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-rosa text-3xl transition-transform group-hover:rotate-6" aria-hidden="true">
+        📸
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-heading text-lg font-bold">Siga no Instagram</span>
+        <span className="block text-sm text-muted-foreground">@concentra.carnaval: escolas, ensaios e bastidores</span>
+      </span>
+      <ExternalLink className="size-5 shrink-0 text-muted-foreground" />
     </a>
   )
 }

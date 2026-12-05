@@ -18,6 +18,9 @@ export const VENDA_OFICIAL = {
 // o card "Siga no WhatsApp" da Home não aparece.
 export const WHATSAPP_CANAL: string | null = 'https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k'
 
+// Perfil do Concentra no Instagram. Enquanto for null, o card "Siga no Instagram" da Home não aparece.
+export const INSTAGRAM: string | null = 'https://www.instagram.com/concentra.carnaval/'
+
 // Privacidade (LGPD): o controlador dos dados é o responsável pelo app.
 // CONTATO precisa ser um e-mail que alguém lê; definir antes de abrir a comunidade ao público.
 export const PRIVACIDADE = {
