@@ -5,6 +5,7 @@ import { Sobretitulo, Titulo } from '@/components/titulo'
 import { useConsulta } from '@/hooks/use-consulta'
 import { irParaEscola } from '@/hooks/use-rota'
 import { consultarHistoria, iniciais, numero, type Campea, type Grupo, type Historia, type Linha } from '@/lib/historia'
+import { logoDe } from '@/lib/logos'
 import { aoCarregar } from '@/lib/midia'
 import { cn } from '@/lib/utils'
 
@@ -26,7 +27,7 @@ export function TelaHistoria() {
   )
 }
 
-type InfoDe = (nome: string) => Historia['escolas'][string] | undefined
+type InfoDe = (nome: string) => (Historia['escolas'][string] & { logo?: string | null }) | undefined
 
 // Quatro abas, uma seção por vez. A aba e o ano ficam na sessão: ao abrir uma escola e voltar, a pessoa
 // cai onde estava.
@@ -51,7 +52,14 @@ function lembrar<T>(chave: string, inicial: T): [T, (v: T) => void] {
 }
 
 function Conteudo({ h }: { h: Historia }) {
-  const info: InfoDe = (nome) => h.escolas[nome]
+  // Nome (como está na Wikipédia) → slug no app, para achar o logo das 32 escolas da Liga
+  const slugDe = useMemo(() => {
+    const m = new Map<string, string>()
+    for (const a of h.anos) for (const g of a.grupos) for (const l of g.linhas) if (l[2]) m.set(l[1], l[2])
+    for (const c of h.campeas) if (c.slug) m.set(c.escola, c.slug)
+    return m
+  }, [h])
+  const info: InfoDe = (nome) => ({ ...h.escolas[nome], logo: logoDe(slugDe.get(nome)) })
   const [aba, setAbaBruta] = lembrar<Aba>('historia:aba', 'campea')
   const [anoSalvo, setAno] = lembrar('historia:ano', h.anos[0].ano)
   const ano = h.anos.some((a) => a.ano === anoSalvo) ? anoSalvo : h.anos[0].ano
@@ -123,6 +131,13 @@ function Conteudo({ h }: { h: Historia }) {
 // ---------- Emblema: foto (Commons, licença livre) ou as cores da escola com as iniciais ----------
 function Emblema({ nome, info, className, foto = true }: { nome: string; info: InfoDe; className?: string; foto?: boolean }) {
   const i = info(nome)
+  // Logo oficial primeiro (escolas da Liga), sempre sobre branco
+  if (i?.logo)
+    return (
+      <span aria-hidden="true" className={cn('flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white', className)}>
+        <img src={i.logo} alt="" loading="lazy" decoding="async" className="size-[84%] object-contain" />
+      </span>
+    )
   if (foto && i?.foto)
     return <img src={i.foto.src} alt="" loading="lazy" onLoad={aoCarregar} className={cn('suave shrink-0 rounded-full bg-muted object-cover', className)} />
   const cores = i?.cores?.length ? i.cores : null

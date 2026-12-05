@@ -1,4 +1,5 @@
 import { ChevronRight, Heart } from 'lucide-react'
+import { LogoEscola } from '@/components/logo-escola'
 import { Badge } from '@/components/ui/badge'
 import { irParaEscola } from '@/hooks/use-rota'
 import { CORES_VIVAS } from '@/lib/app'
@@ -26,7 +27,7 @@ export function CardEscola({
       style={{ '--i': indice } as React.CSSProperties}
       className={cn(
         // Encolhe de leve ao tocar no nome (abrir a escola), não no coração
-        'flex items-stretch gap-3 rounded-3xl bg-card p-2 pr-3 ring-1 ring-border transition-[transform,scale,box-shadow] duration-300 ease-mola has-[>button:first-of-type:active]:scale-[0.98]',
+        'flex min-w-0 items-stretch gap-3 rounded-3xl bg-card p-2 pr-3 ring-1 ring-border transition-[transform,scale,box-shadow] duration-300 ease-mola has-[>button:first-of-type:active]:scale-[0.98]',
         favorita && 'ring-2 ring-lima',
         doCoracao && 'ring-2 ring-rosa shadow-[0_0_28px_-8px] shadow-rosa/70',
       )}
@@ -44,10 +45,12 @@ export function CardEscola({
       <button
         type="button"
         onClick={() => irParaEscola(d.escolas.slug)}
-        className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 rounded-2xl py-1.5 text-left"
+        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1.5 text-left"
       >
-        <h3 className="flex items-center gap-1 text-base font-bold">
-          <span className="truncate">{d.escolas.nome}</span>
+        <LogoEscola slug={d.escolas.slug} className="size-10" />
+        <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
+        <h3 className="flex items-start gap-1 text-base leading-tight font-bold">
+          <span className="line-clamp-2 min-w-0">{d.escolas.nome}</span>
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         </h3>
         {d.enredo_titulo ? (
@@ -65,6 +68,7 @@ export function CardEscola({
             </Badge>
           )}
         </div>
+        </span>
       </button>
 
       <button

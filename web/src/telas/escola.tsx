@@ -2,6 +2,7 @@ import { ArrowLeft, ChevronRight, ExternalLink, Heart, Music, Play, ScrollText, 
 import { useEffect, useState } from 'react'
 import { AvatarPessoa } from '@/components/avatar-pessoa'
 import { Carregando, Erro, Vazio } from '@/components/estados'
+import { LogoEscola } from '@/components/logo-escola'
 import { Sobretitulo, Titulo } from '@/components/titulo'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -61,7 +62,10 @@ function Conteudo({ escola: e }: { escola: EscolaDetalhe }) {
     <>
       <div className="flex flex-col gap-2">
         <Sobretitulo>{desfile ? `${desfile.noites.grupos.nome} · Carnaval 2027` : 'Escola da Liga-SP'}</Sobretitulo>
-        <Titulo destaque={e.nome} cor={cor} />
+        <div className="flex items-center gap-4">
+          <LogoEscola slug={e.slug} className="size-20 lg:size-24" />
+          <div className="min-w-0"><Titulo destaque={e.nome} cor={cor} /></div>
+        </div>
       </div>
 
       <div className="lg:max-w-md"><Acoes escola={e} /></div>
