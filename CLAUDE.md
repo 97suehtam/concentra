@@ -137,9 +137,9 @@ Antes de abrir ao público:
 
 **Logos das escolas (05/12/2026):** os 32 logos oficiais vêm do site da Liga-SP (ligasp.com.br/desfiles), escolhidos pelo Matheus, e ficam em `web/public/logos/<slug>.png` (192px, margens cortadas com System.Drawing do Windows). Aparecem num círculo branco (`components/logo-escola.tsx`, lista em `lib/logos.ts`) no card da escola, na página da escola e nos emblemas do Hall. Os logos da Wikipédia continuam proibidos ("conteúdo restrito"). Para trocar um logo: substituir o PNG com o mesmo slug.
 
-**Instagram (05/12/2026):** perfil @concentra.carnaval (link em `INSTAGRAM`, `web/src/lib/app.ts`, card "Siga no Instagram" na Home); kit de criação, bio, primeiros 9 posts e regras em `docs/instagram.md` (link da bio com `utm_source=instagram`).
+**Instagram (05/12/2026):** perfil @concentra.carnaval (link em `INSTAGRAM`, `web/src/lib/app.ts`, botão no card "Siga o Concentra" da Home, junto com o WhatsApp); kit de criação, bio, primeiros 9 posts e regras em `docs/instagram.md` (link da bio com `utm_source=instagram`).
 
-**Canal do WhatsApp (05/12/2026):** https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k. Card na Home via `WHATSAPP_CANAL`. Roteiro e regras em `docs/roteiro-whatsapp.md` e `docs/whatsapp-canal.md`; posts fixos em `posts/roteiro/`; robô diário `scripts/whatsapp/robo.mjs` (tarefa agendada às 8h, só rascunha, nunca posta).
+**Canal do WhatsApp (05/12/2026):** https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k. Botão no card "Siga o Concentra" da Home via `WHATSAPP_CANAL`. Roteiro e regras em `docs/roteiro-whatsapp.md` e `docs/whatsapp-canal.md`; posts fixos em `posts/roteiro/`; robô diário `scripts/whatsapp/robo.mjs` (tarefa agendada às 8h, só rascunha, nunca posta).
 
 **Novidades por e-mail (opt-in, `sql/014_novidades.sql`, 05/12/2026):**
 - Liga no Perfil (switch "Novidades por e-mail", só com login). Começa desligado; o banco guarda `novidades_em`.

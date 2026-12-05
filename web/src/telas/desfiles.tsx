@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink, Play, Ticket } from 'lucide-react'
+import { ChevronRight, Play, Ticket } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CardEscola } from '@/components/card-escola'
@@ -49,8 +49,7 @@ export function TelaDesfiles() {
           <CardJogo />
           <CardGalera />
           <CardCampeas />
-          <CardWhatsapp />
-          <CardInstagram />
+          <CardRedes />
         </div>
       </div>
 
@@ -164,48 +163,34 @@ function CardCampeas() {
   )
 }
 
-// Canal do WhatsApp: é por onde a maioria chega (link direto), então é o melhor lugar para avisos.
-// Só aparece quando WHATSAPP_CANAL estiver definido em lib/app.ts.
-function CardWhatsapp() {
-  if (!WHATSAPP_CANAL) return null
+// Canais do Concentra (WhatsApp para avisos, Instagram para a vitrine) num card só.
+// Cada botão só aparece quando o link estiver definido em lib/app.ts; sem nenhum, o card some.
+function CardRedes() {
+  const redes = [
+    WHATSAPP_CANAL && { href: WHATSAPP_CANAL, emoji: '📣', nome: 'WhatsApp', cor: 'bg-ceu' },
+    INSTAGRAM && { href: INSTAGRAM, emoji: '📸', nome: 'Instagram', cor: 'bg-rosa' },
+  ].filter((r) => !!r)
+  if (!redes.length) return null
   return (
-    <a
-      href={WHATSAPP_CANAL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-center gap-4 rounded-[2rem] bg-ceu p-4 text-left text-tinta transition-transform duration-200 ease-mola active:scale-[0.98]"
-    >
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-tinta text-3xl transition-transform group-hover:rotate-6" aria-hidden="true">
-        📣
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-heading text-lg font-bold">Siga no WhatsApp</span>
-        <span className="block text-sm opacity-80">Sambas, ensaios e avisos do desfile no canal do Concentra</span>
-      </span>
-      <ExternalLink className="size-5 shrink-0" />
-    </a>
-  )
-}
-
-// Só aparece quando INSTAGRAM estiver definido em lib/app.ts.
-function CardInstagram() {
-  if (!INSTAGRAM) return null
-  return (
-    <a
-      href={INSTAGRAM}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-center gap-4 rounded-[2rem] border border-white/10 bg-card p-4 text-left transition-transform duration-200 ease-mola active:scale-[0.98]"
-    >
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-rosa text-3xl transition-transform group-hover:rotate-6" aria-hidden="true">
-        📸
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-heading text-lg font-bold">Siga no Instagram</span>
-        <span className="block text-sm text-muted-foreground">@concentra.carnaval: escolas, ensaios e bastidores</span>
-      </span>
-      <ExternalLink className="size-5 shrink-0 text-muted-foreground" />
-    </a>
+    <section className="rounded-[2rem] border border-white/10 bg-card p-4">
+      <h2 className="font-heading text-lg font-bold">Siga o Concentra</h2>
+      <p className="text-sm text-muted-foreground">Avisos de cada noite no Anhembi e o carnaval de SP no feed</p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {redes.map((r) => (
+          <a
+            key={r.nome}
+            href={r.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${r.nome} do Concentra (abre em nova aba)`}
+            className={`group flex items-center justify-center gap-2 rounded-2xl ${r.cor} px-3 py-3.5 text-tinta transition-transform duration-200 ease-mola active:scale-[0.97]`}
+          >
+            <span className="text-xl transition-transform group-hover:rotate-6" aria-hidden="true">{r.emoji}</span>
+            <span className="font-heading font-bold">{r.nome}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   )
 }
 
