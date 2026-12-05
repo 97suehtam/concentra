@@ -17,6 +17,25 @@ Rascunho de 05/12/2026 para a sessão de amanhã (06/12). Canal: https://whatsap
   - Escreve `posts/diario/AAAA-MM-DD.md`, que fica fora do git.
   - O post é feito à mão pelo Matheus.
 
+## Calendário tático (definido pelo Matheus em 05/12/2026)
+
+| Período | Evento da Liga-SP | O que publicar |
+|---|---|---|
+| 05 e 06/12 | Minidesfiles e lançamento dos sambas na Fábrica do Samba | Ordem do dia, resumo dos 15 minutos de pista de cada escola, enquete de destaque da noite |
+| 19/12 a 24/01 | Ensaios técnicos no Anhembi (entrada gratuita) | Agenda toda quinta, alerta de clima e portões no dia, termômetro pós-ensaio (canto, bateria, evolução) |
+| 30/01, 05, 06 e 07/02 | Desfiles oficiais (Acesso II, Especial, Acesso I) | Horário real de entrada na pista, bastidores da concentração, alertas de ingresso e bilheteria, guia da transmissão |
+| Apuração e 13/02 | Notas e Desfile das Campeãs | Placar por quesito em tempo real, quem subiu e quem caiu, ordem das Campeãs |
+| Março a novembro | Entressafra ("mercado da bola" do samba) | Dança das cadeiras (carnavalescos, intérpretes, mestres e casais), enredos de 2028, eliminatórias nas quadras |
+
+**Já está no roteiro (`posts/roteiro/`):**
+- **05/12:** post "agora" com a ordem do 1º dia dos minidesfiles.
+- **06/12:** ordem do 2º dia e enquete do destaque.
+- **Ensaios técnicos** (agenda oficial da Liga, publicada em 13/07/2026: ligasp.com.br/veja-a-agenda-de-ensaios-tecnicos-para-o-carnaval-sp-2027):
+  - agenda às 18h nas quintas 17/12, 07/01, 14/01 e 21/01;
+  - aviso às 15h em cada dia de ensaio: 19/12, 08 a 10/01, 15 a 17/01 e 22 a 24/01;
+  - cada "Escola do dia" traz também a data e a hora do ensaio da escola.
+- **Termômetro pós-ensaio e alerta de clima:** ainda não estão no robô. A ideia é ensinar a tarefa agendada a fazer isso no dia seguinte a cada ensaio e no próprio dia, a partir das notícias e da previsão do tempo, mas mudar a tarefa precisa do ok do Matheus.
+
 ## A ideia em uma frase
 
 Todo dia o canal tem **um post fixo do roteiro** (preparado com antecedência) e, quando houver, **uma notícia do dia** que o robô encontra e já entrega redigida. O Matheus revisa e posta. São no máximo 2 posts por dia, e na semana do desfile pode chegar a 3.
