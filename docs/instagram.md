@@ -73,7 +73,7 @@ Todo o Carnaval de São Paulo 2027 num lugar só 🥁
 
 ## 3. Rotina (aproveitando o roteiro do WhatsApp)
 
-O robô das 8h já rascunha o conteúdo do dia em `posts/diario/`. O mesmo tema vira:
+O robô das 8h já rascunha o conteúdo do dia em `posts/diario/`. Desde 05/12/2026 ele também monta **o post do feed do dia**: legenda pronta na seção "Instagram (legenda)" do `.md` e as imagens 1080×1350 em `posts/diario/AAAA-MM-DD-instagram/` (geradas por `node scripts/instagram/dia.mjs <json>`, a partir de um JSON de slides: capa, lista, texto, fim). Ele não publica: você sobe as imagens e cola a legenda. O mesmo tema vira:
 
 - **Stories todo dia:** o post do roteiro em 1 ou 2 telas, com figurinhas de **enquete**, **quiz** ("Quem tem mais títulos?") e **contagem regressiva** para 30/01 (quem toca é lembrado no dia).
 - **Feed 3 vezes por semana:** carrossel da "Escola do dia" (fundação, bairro, títulos, enredo 2027, quando desfila) e as agendas de ensaio às quintas.
