@@ -1,4 +1,4 @@
-import { ChevronRight, Play, Ticket } from 'lucide-react'
+import { ChevronRight, ExternalLink, Play, Ticket } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CardEscola } from '@/components/card-escola'
@@ -10,7 +10,7 @@ import { useConsulta } from '@/hooks/use-consulta'
 import { useFavoritos } from '@/hooks/use-favoritos'
 import { desbloquear, usePerfil } from '@/hooks/use-perfil'
 import { irPara, transicao } from '@/hooks/use-rota'
-import { PRIMEIRO_DESFILE, diasAte } from '@/lib/app'
+import { PRIMEIRO_DESFILE, WHATSAPP_CANAL, diasAte } from '@/lib/app'
 import { formatarNota } from '@/lib/bateria-ritmo'
 import { contarPedidos, useMeuPerfilComunidade } from '@/lib/comunidade'
 import { favoritarComFesta } from '@/lib/favoritar'
@@ -49,6 +49,7 @@ export function TelaDesfiles() {
           <CardJogo />
           <CardGalera />
           <CardCampeas />
+          <CardWhatsapp />
         </div>
       </div>
 
@@ -159,6 +160,29 @@ function CardCampeas() {
       </span>
       <ChevronRight className="size-6 shrink-0" />
     </button>
+  )
+}
+
+// Canal do WhatsApp: é por onde a maioria chega (link direto), então é o melhor lugar para avisos.
+// Só aparece quando WHATSAPP_CANAL estiver definido em lib/app.ts.
+function CardWhatsapp() {
+  if (!WHATSAPP_CANAL) return null
+  return (
+    <a
+      href={WHATSAPP_CANAL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-center gap-4 rounded-[2rem] bg-ceu p-4 text-left text-tinta transition-transform duration-200 ease-mola active:scale-[0.98]"
+    >
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-tinta text-3xl transition-transform group-hover:rotate-6" aria-hidden="true">
+        📣
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-heading text-lg font-bold">Siga no WhatsApp</span>
+        <span className="block text-sm opacity-80">Sambas, ensaios e avisos do desfile no canal do Concentra</span>
+      </span>
+      <ExternalLink className="size-5 shrink-0" />
+    </a>
   )
 }
 

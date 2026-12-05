@@ -14,6 +14,10 @@ export const VENDA_OFICIAL = {
     'https://ligasp.com.br/bilheteria-fisica-para-vendas-de-ingresso-do-carnaval-de-sao-paulo-2027-comeca-nesta-segunda-feira-14-com-opcao-de-parcelamento/',
 }
 
+// Canal do Concentra no WhatsApp (link de convite whatsapp.com/channel/...). Enquanto for null,
+// o card "Siga no WhatsApp" da Home não aparece.
+export const WHATSAPP_CANAL: string | null = 'https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k'
+
 // Privacidade (LGPD): o controlador dos dados é o responsável pelo app.
 // CONTATO precisa ser um e-mail que alguém lê; definir antes de abrir a comunidade ao público.
 export const PRIVACIDADE = {
