@@ -11,3 +11,6 @@ posts/diario/
 posts/instagram/**/*.png
 posts/instagram/**/html/
 posts/instagram/lista-artes.json
+
+# Rascunhos do e-mail semanal (têm e-mails de inscritos)
+posts/email/

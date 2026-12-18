@@ -139,13 +139,14 @@ Antes de abrir ao público:
 
 **Instagram (05/12/2026):** perfil @concentra.carnaval (link em `INSTAGRAM`, `web/src/lib/app.ts`, botão no card "Siga o Concentra" da Home, junto com o WhatsApp); kit de criação, bio, primeiros 9 posts e regras em `docs/instagram.md` (link da bio com `utm_source=instagram`). O robô diário também gera o post do feed (legenda + PNGs via `scripts/instagram/dia.mjs`, estilo comum em `scripts/instagram/estilo.mjs`), sem publicar.
 
-**Canal do WhatsApp (05/12/2026):** https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k. Botão no card "Siga o Concentra" da Home via `WHATSAPP_CANAL`. Roteiro e regras em `docs/roteiro-whatsapp.md` e `docs/whatsapp-canal.md`; posts fixos em `posts/roteiro/`; robô diário `scripts/whatsapp/robo.mjs` (tarefa agendada às 8h, só rascunha, nunca posta).
+**Canal do WhatsApp (05/12/2026):** https://whatsapp.com/channel/0029VbE02WG3wtaztIXUCo3k. Botão no card "Siga o Concentra" da Home via `WHATSAPP_CANAL`. Roteiro e regras em `docs/roteiro-whatsapp.md` e `docs/whatsapp-canal.md`; posts fixos em `posts/roteiro/`; robô diário `scripts/whatsapp/robo.mjs` (tarefa agendada às 8h, só rascunha, nunca posta; desde 15/12/2026 também roda `npm run coletar:gravar` para manter a aba Notícias em dia, o que exige `SUPABASE_SERVICE_ROLE_KEY` no `.env`).
 
 **Novidades por e-mail (opt-in, `sql/014_novidades.sql`, 05/12/2026):**
 - Liga no Perfil (switch "Novidades por e-mail", só com login). Começa desligado; o banco guarda `novidades_em`.
 - Só manda novidade para quem tem `aceita_novidades = true`. No máximo 1 por semana, e cada envio precisa de aprovação do Matheus (incluindo a lista).
 - Descadastro sem login: `#/descadastrar/<novidades_token>` chama a função `descadastrar_novidades`. O `scripts/enviar-email.mjs` troca `{{descadastro}}` pelo link pessoal e põe o cabeçalho `List-Unsubscribe` (aí a lista é "email token" por linha).
 - Boas-vindas (`emails/boas-vindas.html`): lista de quem falta com `select u.email, p.novidades_token from perfis p join auth.users u on u.id = p.id where p.aceita_novidades and p.boas_vindas_em is null;`. Depois do envio: `update perfis set boas_vindas_em = now() where id in (...)`.
+- **E-mail semanal de notícias (17/12/2026):** `npm run email:semanal` gera o rascunho `posts/email/semanal-<data>.html` (notícias dos últimos 7 dias agrupadas por escola, cada matéria uma vez só, só título, fonte, data e link da matéria; contagem até o 1º desfile) e a lista `posts/email/lista-<data>.txt` ("email token" de quem tem `aceita_novidades`, lida com a service role). `posts/email/` fica fora do git, porque a lista tem e-mails. Envio: `node --env-file=.env scripts/enviar-email.mjs <html> <lista> "<assunto do comentário do HTML>" --enviar`, só depois da aprovação do Matheus.
 - Links dos e-mails levam `?utm_source=email&utm_campaign=...` antes do `#`; o `lib/metricas.ts` repassa só os `utm_*` para a Vercel.
 
 ## Estado atual / próximos passos

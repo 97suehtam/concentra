@@ -7,7 +7,8 @@
     "testar-fontes:gravar": "node scripts/testar-fontes.mjs",
     "coletar": "node --env-file=.env scripts/coletar-noticias.mjs --dry-run",
     "coletar:gravar": "node --env-file=.env scripts/coletar-noticias.mjs",
-    "wikipedia": "node --env-file=.env scripts/coletar-wikipedia.mjs"
+    "wikipedia": "node --env-file=.env scripts/coletar-wikipedia.mjs",
+    "email:semanal": "node --env-file=.env scripts/email-semanal.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0"
